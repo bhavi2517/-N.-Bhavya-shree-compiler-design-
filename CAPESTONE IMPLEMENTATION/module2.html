@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Module 2 — Security Risk Detection</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-brand">
+      <span class="brand-icon">🛡️</span>
+      <span class="brand-text">SecureDev<span class="accent">Platform</span></span>
+    </div>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="module1.html">Code Analysis</a>
+      <a href="module2.html" class="active">Risk Detection</a>
+      <a href="module3.html">Reports</a>
+    </div>
+    <div class="nav-status">
+      <span class="status-dot orange"></span>
+      <span>Scanning Engine Ready</span>
+    </div>
+  </nav>
+
+  <div class="page-header">
+    <div class="module-badge orange">◆ MODULE 02</div>
+    <h1>Security Risk <span class="accent">Detection</span></h1>
+    <p>Automated vulnerability scanning powered by OWASP Top 10 patterns. Detects injection flaws, buffer overflows, XSS, and 20+ attack patterns with real-time analysis.</p>
+  </div>
+
+  <!-- SCAN CONTROL -->
+  <section class="scan-section">
+    <div class="scan-controls">
+      <div class="scan-input-area">
+        <div class="panel-title">🎯 Code to Scan</div>
+        <textarea id="scanCode" spellcheck="false" placeholder="// Paste code here or it will auto-load from Module 1...
+// Example vulnerable code:
+
+import sqlite3
+def get_user(username):
+    conn = sqlite3.connect('db.sqlite')
+    cursor = conn.cursor()
+    query = 'SELECT * FROM users WHERE name=' + username
+    cursor.execute(query)
+    return cursor.fetchall()
+
+def render_page(user_input):
+    return '<div>' + user_input + '</div>'
+
+password = 'admin123'
+SECRET_KEY = 'hardcoded_secret_xyz'
+"></textarea>
+      </div>
+      <div class="scan-options">
+        <div class="panel-title">⚙️ Scan Configuration</div>
+        <div class="option-group">
+          <label class="option-label">Scan Profile</label>
+          <select id="scanProfile">
+            <option value="full">Full OWASP Scan</option>
+            <option value="injection">Injection Only</option>
+            <option value="xss">XSS Detection</option>
+            <option value="crypto">Cryptography Checks</option>
+          </select>
+        </div>
+        <div class="option-group">
+          <label class="option-label">Severity Filter</label>
+          <div class="severity-toggles">
+            <label><input type="checkbox" checked id="chk-critical"> <span class="sev critical">CRITICAL</span></label>
+            <label><input type="checkbox" checked id="chk-high"> <span class="sev high">HIGH</span></label>
+            <label><input type="checkbox" checked id="chk-medium"> <span class="sev medium">MEDIUM</span></label>
+            <label><input type="checkbox" checked id="chk-low"> <span class="sev low">LOW</span></label>
+          </div>
+        </div>
+        <div class="option-group">
+          <label class="option-label">Detection Rules</label>
+          <div class="rule-toggles">
+            <label><input type="checkbox" checked> SQL Injection</label>
+            <label><input type="checkbox" checked> XSS Patterns</label>
+            <label><input type="checkbox" checked> Hardcoded Secrets</label>
+            <label><input type="checkbox" checked> Buffer Overflow</label>
+            <label><input type="checkbox" checked> Insecure Crypto</label>
+            <label><input type="checkbox" checked> Path Traversal</label>
+          </div>
+        </div>
+        <button class="btn-scan" id="scanBtn" onclick="startScan()">🔍 Start Security Scan</button>
+      </div>
+    </div>
+
+    <!-- SCAN PROGRESS -->
+    <div class="scan-progress-area" id="scanProgress" style="display:none">
+      <div class="scan-radar">
+        <div class="radar-ring r1"></div>
+        <div class="radar-ring r2"></div>
+        <div class="radar-ring r3"></div>
+        <div class="radar-sweep"></div>
+        <div class="radar-center">🔍</div>
+      </div>
+      <div class="scan-status-text">
+        <div class="scan-phase" id="scanPhase">Initializing Scanner...</div>
+        <div class="scan-bar-wrap">
+          <div class="scan-bar" id="scanBar"></div>
+        </div>
+        <div class="scan-pct" id="scanPct">0%</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESULTS -->
+  <section class="results-section" id="resultsSection" style="display:none">
+    <div class="results-header">
+      <h2>🚨 Scan Results</h2>
+      <div class="results-summary">
+        <div class="res-badge critical" id="cnt-critical">0 Critical</div>
+        <div class="res-badge high" id="cnt-high">0 High</div>
+        <div class="res-badge medium" id="cnt-medium">0 Medium</div>
+        <div class="res-badge low" id="cnt-low">0 Low</div>
+      </div>
+    </div>
+
+    <div class="results-layout">
+      <div class="vuln-list" id="vulnList"></div>
+      <div class="scan-charts">
+        <div class="chart-box">
+          <h4>Severity Distribution</h4>
+          <canvas id="severityChart" height="200"></canvas>
+        </div>
+        <div class="chart-box">
+          <h4>OWASP Category Breakdown</h4>
+          <canvas id="owaspChart" height="200"></canvas>
+        </div>
+        <div class="chart-box">
+          <h4>Risk Score Gauge</h4>
+          <canvas id="riskGauge" height="200"></canvas>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACTION BAR -->
+  <div class="action-bar" id="actionBar" style="display:none">
+    <span>🔍 Scan Complete — Generate Full Security Report?</span>
+    <a href="module3.html" class="btn-primary">Go to Module 3: Reports →</a>
+  </div>
+
+  <footer class="footer">
+    <p>🛡️ Secure Software Development Platform | Module 2: Security Risk Detection</p>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/module2.js"></script>
+</body>
+</html>

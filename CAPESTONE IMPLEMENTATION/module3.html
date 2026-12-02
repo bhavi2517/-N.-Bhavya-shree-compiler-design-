@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Module 3 — Security Reporting & Recommendation</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-brand">
+      <span class="brand-icon">🛡️</span>
+      <span class="brand-text">SecureDev<span class="accent">Platform</span></span>
+    </div>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="module1.html">Code Analysis</a>
+      <a href="module2.html">Risk Detection</a>
+      <a href="module3.html" class="active">Reports</a>
+    </div>
+    <div class="nav-status">
+      <span class="status-dot green"></span>
+      <span>Reports Ready</span>
+    </div>
+  </nav>
+
+  <div class="page-header">
+    <div class="module-badge green">◆ MODULE 03</div>
+    <h1>Security Reporting <span class="accent">&amp; Recommendation</span></h1>
+    <p>Comprehensive security audit reports with actionable fix recommendations, security scores, and interactive analytics dashboard.</p>
+  </div>
+
+  <!-- SCORE OVERVIEW -->
+  <section class="score-overview">
+    <div class="score-main">
+      <div class="score-circle" id="scoreCircle">
+        <svg viewBox="0 0 120 120">
+          <circle cx="60" cy="60" r="50" fill="none" stroke="#1a1a2e" stroke-width="10"/>
+          <circle cx="60" cy="60" r="50" fill="none" stroke="#00ff88" stroke-width="10"
+            stroke-dasharray="314" stroke-dashoffset="94"
+            stroke-linecap="round" transform="rotate(-90 60 60)" id="scoreArc"/>
+        </svg>
+        <div class="score-value" id="scoreVal">70</div>
+        <div class="score-label">Security Score</div>
+      </div>
+      <div class="score-details">
+        <div class="score-row">
+          <span>Overall Risk</span>
+          <span class="tag orange">MEDIUM</span>
+        </div>
+        <div class="score-row">
+          <span>Critical Issues</span>
+          <span class="tag critical">2</span>
+        </div>
+        <div class="score-row">
+          <span>High Issues</span>
+          <span class="tag high">3</span>
+        </div>
+        <div class="score-row">
+          <span>Medium Issues</span>
+          <span class="tag medium">5</span>
+        </div>
+        <div class="score-row">
+          <span>Low Issues</span>
+          <span class="tag low">4</span>
+        </div>
+        <div class="score-row">
+          <span>OWASP Compliance</span>
+          <span class="tag cyan">60%</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHARTS DASHBOARD -->
+  <section class="charts-dashboard">
+    <h2 class="section-title">📊 Security Analytics Dashboard</h2>
+
+    <div class="charts-grid-3">
+      <div class="chart-box">
+        <h4>🔴 Vulnerability Severity Breakdown</h4>
+        <canvas id="sevBreakChart" height="240"></canvas>
+      </div>
+      <div class="chart-box">
+        <h4>📈 Security Score Over Time</h4>
+        <canvas id="scoreTimeChart" height="240"></canvas>
+      </div>
+      <div class="chart-box">
+        <h4>🎯 OWASP Top 10 Coverage</h4>
+        <canvas id="owaspRadarChart" height="240"></canvas>
+      </div>
+    </div>
+
+    <div class="charts-grid-2">
+      <div class="chart-box">
+        <h4>🌐 Attack Vector Distribution</h4>
+        <canvas id="attackVectorChart" height="260"></canvas>
+      </div>
+      <div class="chart-box">
+        <h4>📊 Risk vs. Code Complexity</h4>
+        <canvas id="riskComplexChart" height="260"></canvas>
+      </div>
+    </div>
+
+    <div class="charts-grid-1">
+      <div class="chart-box">
+        <h4>📅 Vulnerability Detection Timeline</h4>
+        <canvas id="timelineChart" height="200"></canvas>
+      </div>
+    </div>
+  </section>
+
+  <!-- RECOMMENDATIONS -->
+  <section class="recommendations-section">
+    <h2 class="section-title">💡 Actionable Recommendations</h2>
+    <div class="rec-grid" id="recGrid">
+      <div class="rec-card critical">
+        <div class="rec-header">
+          <span class="sev critical">CRITICAL</span>
+          <span class="rec-title">SQL Injection — CWE-89</span>
+        </div>
+        <p class="rec-desc">Direct string concatenation in SQL queries detected. User-controlled input is passed without sanitization.</p>
+        <div class="rec-fix">
+          <div class="fix-label">🔧 Recommended Fix:</div>
+          <code>cursor.execute("SELECT * FROM users WHERE name=?", (username,))</code>
+        </div>
+        <div class="rec-owasp">OWASP A03:2021 — Injection</div>
+      </div>
+
+      <div class="rec-card critical">
+        <div class="rec-header">
+          <span class="sev critical">CRITICAL</span>
+          <span class="rec-title">Cross-Site Scripting — CWE-79</span>
+        </div>
+        <p class="rec-desc">Unescaped user input is reflected in HTML output, enabling XSS attacks.</p>
+        <div class="rec-fix">
+          <div class="fix-label">🔧 Recommended Fix:</div>
+          <code>import html; return '&lt;div&gt;' + html.escape(user_input) + '&lt;/div&gt;'</code>
+        </div>
+        <div class="rec-owasp">OWASP A03:2021 — Injection</div>
+      </div>
+
+      <div class="rec-card high">
+        <div class="rec-header">
+          <span class="sev high">HIGH</span>
+          <span class="rec-title">Hardcoded Secret — CWE-798</span>
+        </div>
+        <p class="rec-desc">Secret key stored in plaintext within source code. Credentials may be exposed via version control.</p>
+        <div class="rec-fix">
+          <div class="fix-label">🔧 Recommended Fix:</div>
+          <code>import os; SECRET_KEY = os.environ.get('SECRET_KEY')</code>
+        </div>
+        <div class="rec-owasp">OWASP A07:2021 — Identification Failures</div>
+      </div>
+
+      <div class="rec-card high">
+        <div class="rec-header">
+          <span class="sev high">HIGH</span>
+          <span class="rec-title">Insecure Direct Object Reference — CWE-639</span>
+        </div>
+        <p class="rec-desc">User IDs passed directly in requests without authorization check.</p>
+        <div class="rec-fix">
+          <div class="fix-label">🔧 Recommended Fix:</div>
+          <code>Validate user owns requested resource before returning data.</code>
+        </div>
+        <div class="rec-owasp">OWASP A01:2021 — Broken Access Control</div>
+      </div>
+
+      <div class="rec-card medium">
+        <div class="rec-header">
+          <span class="sev medium">MEDIUM</span>
+          <span class="rec-title">Missing Input Validation — CWE-20</span>
+        </div>
+        <p class="rec-desc">Function accepts unconstrained input length. May lead to buffer overflow or DoS.</p>
+        <div class="rec-fix">
+          <div class="fix-label">🔧 Recommended Fix:</div>
+          <code>Add length checks and type validation before processing input.</code>
+        </div>
+        <div class="rec-owasp">OWASP A03:2021 — Injection</div>
+      </div>
+
+      <div class="rec-card low">
+        <div class="rec-header">
+          <span class="sev low">LOW</span>
+          <span class="rec-title">Verbose Error Messages — CWE-209</span>
+        </div>
+        <p class="rec-desc">Stack traces or internal messages may expose system details to attackers.</p>
+        <div class="rec-fix">
+          <div class="fix-label">🔧 Recommended Fix:</div>
+          <code>Log details internally; return generic error messages to users.</code>
+        </div>
+        <div class="rec-owasp">OWASP A09:2021 — Security Logging Failures</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AUDIT REPORT TABLE -->
+  <section class="audit-table-section">
+    <h2 class="section-title">📋 Full Audit Report</h2>
+    <table class="audit-table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Vulnerability</th>
+          <th>CWE</th>
+          <th>OWASP</th>
+          <th>Severity</th>
+          <th>Line</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1</td><td>SQL Injection</td><td>CWE-89</td><td>A03</td>
+          <td><span class="sev critical">CRITICAL</span></td><td>L:5</td>
+          <td><span class="status-tag open">OPEN</span></td>
+        </tr>
+        <tr>
+          <td>2</td><td>Cross-Site Scripting</td><td>CWE-79</td><td>A03</td>
+          <td><span class="sev critical">CRITICAL</span></td><td>L:9</td>
+          <td><span class="status-tag open">OPEN</span></td>
+        </tr>
+        <tr>
+          <td>3</td><td>Hardcoded Secret</td><td>CWE-798</td><td>A07</td>
+          <td><span class="sev high">HIGH</span></td><td>L:11</td>
+          <td><span class="status-tag open">OPEN</span></td>
+        </tr>
+        <tr>
+          <td>4</td><td>IDOR</td><td>CWE-639</td><td>A01</td>
+          <td><span class="sev high">HIGH</span></td><td>L:14</td>
+          <td><span class="status-tag open">OPEN</span></td>
+        </tr>
+        <tr>
+          <td>5</td><td>Missing Validation</td><td>CWE-20</td><td>A03</td>
+          <td><span class="sev medium">MEDIUM</span></td><td>L:2</td>
+          <td><span class="status-tag review">REVIEW</span></td>
+        </tr>
+        <tr>
+          <td>6</td><td>Verbose Errors</td><td>CWE-209</td><td>A09</td>
+          <td><span class="sev low">LOW</span></td><td>L:18</td>
+          <td><span class="status-tag review">REVIEW</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- EXPORT -->
+  <section class="export-section">
+    <h2 class="section-title">📤 Export Report</h2>
+    <div class="export-btns">
+      <button class="btn-export" onclick="exportJSON()">📄 Export JSON</button>
+      <button class="btn-export" onclick="exportHTML()">🌐 Export HTML</button>
+      <button class="btn-export" onclick="printReport()">🖨️ Print Report</button>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>🛡️ Secure Software Development Platform | Module 3: Security Reporting &amp; Recommendation</p>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/module3.js"></script>
+</body>
+</html>

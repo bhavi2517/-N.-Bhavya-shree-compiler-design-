@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Module 1 — Code Analysis & Compilation</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-brand">
+      <span class="brand-icon">🛡️</span>
+      <span class="brand-text">SecureDev<span class="accent">Platform</span></span>
+    </div>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="module1.html" class="active">Code Analysis</a>
+      <a href="module2.html">Risk Detection</a>
+      <a href="module3.html">Reports</a>
+    </div>
+    <div class="nav-status">
+      <span class="status-dot cyan"></span>
+      <span>Module 1 Active</span>
+    </div>
+  </nav>
+
+  <!-- PAGE HEADER -->
+  <div class="page-header">
+    <div class="module-badge cyan">◆ MODULE 01</div>
+    <h1>Code Analysis <span class="accent">&amp; Compilation</span></h1>
+    <p>Submit your source code for advanced compiler-driven analysis. Visualize compilation stages from lexical tokenization to optimized output with real-time feedback.</p>
+  </div>
+
+  <!-- MAIN EDITOR SECTION -->
+  <section class="editor-section">
+    <div class="editor-top-bar">
+      <div class="lang-selector">
+        <label>Language:</label>
+        <select id="langSelect">
+          <option value="c">C</option>
+          <option value="cpp">C++</option>
+          <option value="python" selected>Python</option>
+          <option value="java">Java</option>
+          <option value="javascript">JavaScript</option>
+        </select>
+      </div>
+      <div class="editor-actions">
+        <button class="btn-compile" onclick="compileCode()">▶ Compile &amp; Analyze</button>
+        <button class="btn-clear" onclick="clearEditor()">✕ Clear</button>
+        <button class="btn-sample" onclick="loadSample()">📄 Load Sample</button>
+      </div>
+    </div>
+
+    <div class="editor-layout">
+      <!-- CODE INPUT -->
+      <div class="code-panel">
+        <div class="panel-title">📝 Source Code Editor</div>
+        <textarea id="codeEditor" spellcheck="false" placeholder="// Paste or type your source code here...
+// Click 'Load Sample' to try a demo with security issues
+
+def login(username, password):
+    query = 'SELECT * FROM users WHERE name=' + username
+    return db.execute(query)
+"></textarea>
+        <div class="editor-info-bar">
+          <span id="lineCount">Lines: 0</span>
+          <span id="charCount">Chars: 0</span>
+          <span id="langLabel">Python</span>
+        </div>
+      </div>
+
+      <!-- COMPILATION PIPELINE -->
+      <div class="pipeline-panel">
+        <div class="panel-title">🔄 Compilation Pipeline</div>
+        <div class="pipeline-stages" id="pipelineStages">
+          <div class="stage" id="stage-lexical">
+            <div class="stage-icon">🔤</div>
+            <div class="stage-info">
+              <div class="stage-name">Stage 1: Lexical Analysis</div>
+              <div class="stage-desc">Tokenizing source code...</div>
+              <div class="stage-progress"><div class="progress-bar" id="prog-lexical"></div></div>
+            </div>
+            <div class="stage-status" id="status-lexical">⏳</div>
+          </div>
+          <div class="stage" id="stage-syntax">
+            <div class="stage-icon">🌲</div>
+            <div class="stage-info">
+              <div class="stage-name">Stage 2: Syntax Analysis</div>
+              <div class="stage-desc">Building parse tree...</div>
+              <div class="stage-progress"><div class="progress-bar" id="prog-syntax"></div></div>
+            </div>
+            <div class="stage-status" id="status-syntax">⏳</div>
+          </div>
+          <div class="stage" id="stage-semantic">
+            <div class="stage-icon">🧠</div>
+            <div class="stage-info">
+              <div class="stage-name">Stage 3: Semantic Analysis</div>
+              <div class="stage-desc">Type checking &amp; scope validation...</div>
+              <div class="stage-progress"><div class="progress-bar" id="prog-semantic"></div></div>
+            </div>
+            <div class="stage-status" id="status-semantic">⏳</div>
+          </div>
+          <div class="stage" id="stage-ir">
+            <div class="stage-icon">📦</div>
+            <div class="stage-info">
+              <div class="stage-name">Stage 4: IR Generation</div>
+              <div class="stage-desc">Generating intermediate representation...</div>
+              <div class="stage-progress"><div class="progress-bar" id="prog-ir"></div></div>
+            </div>
+            <div class="stage-status" id="status-ir">⏳</div>
+          </div>
+          <div class="stage" id="stage-optimize">
+            <div class="stage-icon">⚡</div>
+            <div class="stage-info">
+              <div class="stage-name">Stage 5: Optimization</div>
+              <div class="stage-desc">Applying security-aware optimizations...</div>
+              <div class="stage-progress"><div class="progress-bar" id="prog-optimize"></div></div>
+            </div>
+            <div class="stage-status" id="status-optimize">⏳</div>
+          </div>
+          <div class="stage" id="stage-security">
+            <div class="stage-icon">🛡️</div>
+            <div class="stage-info">
+              <div class="stage-name">Stage 6: Security Pre-check</div>
+              <div class="stage-desc">Running initial vulnerability scan...</div>
+              <div class="stage-progress"><div class="progress-bar" id="prog-security"></div></div>
+            </div>
+            <div class="stage-status" id="status-security">⏳</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- OUTPUT SECTION -->
+  <section class="output-section" id="outputSection" style="display:none">
+    <div class="output-tabs">
+      <button class="tab active" onclick="showTab('console')">🖥️ Compiler Console</button>
+      <button class="tab" onclick="showTab('ast')">🌲 AST View</button>
+      <button class="tab" onclick="showTab('tokens')">🔤 Token List</button>
+      <button class="tab" onclick="showTab('metrics')">📊 Code Metrics</button>
+    </div>
+
+    <div id="tab-console" class="tab-content active">
+      <div class="console-output" id="consoleOutput"></div>
+    </div>
+
+    <div id="tab-ast" class="tab-content">
+      <div class="ast-view" id="astView"></div>
+    </div>
+
+    <div id="tab-tokens" class="tab-content">
+      <div class="token-table-wrapper">
+        <table class="token-table" id="tokenTable">
+          <thead><tr><th>#</th><th>Token</th><th>Type</th><th>Line</th></tr></thead>
+          <tbody id="tokenBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div id="tab-metrics" class="tab-content">
+      <div class="metrics-grid">
+        <div class="metric-card">
+          <div class="metric-val" id="m-loc">0</div>
+          <div class="metric-label">Lines of Code</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-val" id="m-tokens">0</div>
+          <div class="metric-label">Total Tokens</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-val" id="m-funcs">0</div>
+          <div class="metric-label">Functions</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-val" id="m-complex">0</div>
+          <div class="metric-label">Complexity Score</div>
+        </div>
+      </div>
+      <div class="chart-box" style="margin-top:1.5rem">
+        <h4>Token Type Distribution</h4>
+        <canvas id="tokenChart" height="200"></canvas>
+      </div>
+      <div class="chart-box" style="margin-top:1.5rem">
+        <h4>Compilation Stage Timing (ms)</h4>
+        <canvas id="stageTimingChart" height="200"></canvas>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACTION BAR -->
+  <div class="action-bar" id="actionBar" style="display:none">
+    <span>✅ Compilation Complete — Proceed to Security Scan?</span>
+    <a href="module2.html" class="btn-primary">Go to Module 2: Risk Detection →</a>
+  </div>
+
+  <footer class="footer">
+    <p>🛡️ Secure Software Development Platform | Module 1: Code Analysis &amp; Compilation</p>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/module1.js"></script>
+</body>
+</html>

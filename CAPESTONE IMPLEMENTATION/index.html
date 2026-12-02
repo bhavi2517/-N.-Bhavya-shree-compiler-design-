@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Secure Software Development Platform</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <!-- NAV -->
+  <nav class="navbar">
+    <div class="nav-brand">
+      <span class="brand-icon">🛡️</span>
+      <span class="brand-text">SecureDev<span class="accent">Platform</span></span>
+    </div>
+    <div class="nav-links">
+      <a href="index.html" class="active">Home</a>
+      <a href="module1.html">Code Analysis</a>
+      <a href="module2.html">Risk Detection</a>
+      <a href="module3.html">Reports</a>
+    </div>
+    <div class="nav-status">
+      <span class="status-dot green"></span>
+      <span>System Active</span>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg-grid"></div>
+    <div class="hero-content">
+      <div class="badge-pill">🔐 Compiler-Driven Security Platform</div>
+      <h1 class="hero-title">
+        Secure Software Development<br/>
+        <span class="gradient-text">using a Compiler-Driven</span><br/>
+        Security Risk Detection Platform
+      </h1>
+      <p class="hero-subtitle">
+        A unified platform combining advanced compiler analysis, OWASP-based vulnerability detection,
+        and intelligent reporting to build secure software from the ground up.
+      </p>
+      <div class="hero-actions">
+        <a href="module1.html" class="btn-primary">Start Analyzing →</a>
+        <a href="module3.html" class="btn-outline">View Reports</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS BAR -->
+  <section class="stats-bar">
+    <div class="stat-card">
+      <div class="stat-num" id="stat1">0</div>
+      <div class="stat-label">Lines Analyzed</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num" id="stat2">0</div>
+      <div class="stat-label">Vulnerabilities Found</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num" id="stat3">0</div>
+      <div class="stat-label">Reports Generated</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num" id="stat4">0<span>%</span></div>
+      <div class="stat-label">Security Score</div>
+    </div>
+  </section>
+
+  <!-- MODULES -->
+  <section class="modules-section">
+    <h2 class="section-title">Platform Modules</h2>
+    <p class="section-subtitle">Three powerful modules working in synergy to protect your code</p>
+    <div class="modules-grid">
+
+      <!-- Module 1 -->
+      <div class="module-card" data-module="1">
+        <div class="module-header">
+          <span class="module-tag">◆ MODULE 01</span>
+          <span class="module-status active">● ACTIVE</span>
+        </div>
+        <div class="module-icon">⚙️</div>
+        <h3>Code Analysis &amp; Compilation</h3>
+        <p>Submit source code for advanced compiler-driven analysis. Visualizes compilation stages from lexical tokenization to optimized output with real-time AST feedback.</p>
+        <ul class="feature-list">
+          <li>Multi-language editor: C, C++, Python, Java, JS</li>
+          <li>6-stage compilation pipeline visualization</li>
+          <li>Abstract Syntax Tree (AST) generation</li>
+          <li>Lexical, Syntax &amp; Semantic analysis</li>
+          <li>Compiler output console with diagnostics</li>
+        </ul>
+        <div class="module-footer">
+          <a href="module1.html" class="btn-module cyan">Open Module →</a>
+        </div>
+      </div>
+
+      <!-- Module 2 -->
+      <div class="module-card" data-module="2">
+        <div class="module-header">
+          <span class="module-tag">◆ MODULE 02</span>
+          <span class="module-status ready">● READY</span>
+        </div>
+        <div class="module-icon">🔍</div>
+        <h3>Security Risk Detection</h3>
+        <p>Automated vulnerability scanning powered by OWASP Top 10 patterns. Detects injection flaws, buffer overflows, XSS, and 20+ attack patterns.</p>
+        <ul class="feature-list">
+          <li>OWASP Top 10 vulnerability scanner</li>
+          <li>Real-time scanning animation &amp; progress</li>
+          <li>Severity classification (Critical/High/Medium/Low)</li>
+          <li>CWE/CVE reference mapping</li>
+        </ul>
+        <div class="module-footer">
+          <a href="module2.html" class="btn-module orange">Scan Now →</a>
+        </div>
+      </div>
+
+      <!-- Module 3 -->
+      <div class="module-card" data-module="3">
+        <div class="module-header">
+          <span class="module-tag">◆ MODULE 03</span>
+          <span class="module-status reports">● REPORTS READY</span>
+        </div>
+        <div class="module-icon">📊</div>
+        <h3>Security Reporting &amp; Recommendation</h3>
+        <p>Generate comprehensive security audit reports with actionable fix recommendations, security scores, and visual analytics dashboard.</p>
+        <ul class="feature-list">
+          <li>Auto-generated security audit reports</li>
+          <li>Actionable fix recommendations per vuln</li>
+          <li>Security score &amp; comparison dashboard</li>
+          <li>Interactive charts &amp; trend analysis</li>
+        </ul>
+        <div class="module-footer">
+          <a href="module3.html" class="btn-module green">View Reports →</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- PIPELINE OVERVIEW -->
+  <section class="pipeline-section">
+    <h2 class="section-title">Security Pipeline Overview</h2>
+    <div class="pipeline-flow">
+      <div class="pipe-step">
+        <div class="pipe-icon">📝</div>
+        <div class="pipe-label">Source Input</div>
+      </div>
+      <div class="pipe-arrow">→</div>
+      <div class="pipe-step">
+        <div class="pipe-icon">🔬</div>
+        <div class="pipe-label">Lexical Analysis</div>
+      </div>
+      <div class="pipe-arrow">→</div>
+      <div class="pipe-step">
+        <div class="pipe-icon">🌲</div>
+        <div class="pipe-label">AST Parse</div>
+      </div>
+      <div class="pipe-arrow">→</div>
+      <div class="pipe-step">
+        <div class="pipe-icon">🛡️</div>
+        <div class="pipe-label">Security Scan</div>
+      </div>
+      <div class="pipe-arrow">→</div>
+      <div class="pipe-step">
+        <div class="pipe-icon">⚠️</div>
+        <div class="pipe-label">Risk Analysis</div>
+      </div>
+      <div class="pipe-arrow">→</div>
+      <div class="pipe-step">
+        <div class="pipe-icon">📊</div>
+        <div class="pipe-label">Report</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- OVERVIEW CHART -->
+  <section class="overview-chart-section">
+    <h2 class="section-title">Platform Overview Analytics</h2>
+    <div class="charts-overview-grid">
+      <div class="chart-box">
+        <h4>Vulnerability Distribution</h4>
+        <canvas id="vulnDistChart" height="220"></canvas>
+      </div>
+      <div class="chart-box">
+        <h4>Security Score Trend</h4>
+        <canvas id="scoreTrendChart" height="220"></canvas>
+      </div>
+      <div class="chart-box">
+        <h4>Language Risk Profile</h4>
+        <canvas id="langRiskChart" height="220"></canvas>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <p>🛡️ Secure Software Development Platform — Compiler-Driven Security Risk Detection</p>
+    <p>Running on <strong>localhost:3000</strong></p>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/home-charts.js"></script>
+</body>
+</html>
